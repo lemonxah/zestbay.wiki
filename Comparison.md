@@ -1,0 +1,36 @@
+## vs. qpwgraph
+
+qpwgraph is a straightforward PipeWire graph editor. ZestBay goes further:
+
+- **LV2, LADSPA, VST2, VST3, and CLAP plugin hosting** -- Insert effects (EQ, compressor, reverb, etc.) directly into the PipeWire graph without needing a DAW or separate plugin host. ZestBay creates real PipeWire filter nodes with RT-safe DSP processing. Comprehensive LV2 extension support (URID, worker, state, log, options, buf-size, data-access, instance-access) means most LV2 plugins load without issues. VST2, VST3, and CLAP plugins are hosted with parameter, state, and native UI support. LADSPA plugins are hosted with parameters and bypass (the format has no UI or state API); when the LV2 build of the same plugin is installed and has a UI, Add plugin marks the LADSPA entry "UI in LV2 version".
+- **Native plugin UIs** -- Open the original plugin interfaces. LV2 UIs (GTK3 and X11) are hosted directly, with no suil, plus KXStudio external UIs (the plugin opens its own window), VST2, VST3, and CLAP UIs via embedded X11 windows. GTK3 is loaded only when a plugin with a GTK3 UI is opened, so it is not needed to run ZestBay.
+- **Plugin presets** -- Save a plugin's settings as named presets, pick them from a dropdown on the plugin node, and apply them to any other instance of that plugin instead of re-entering every value. One preset per plugin can be the default, so new instances start from it. For LV2 plugins a preset also keeps the plugin's saved state (for example the LSP Mixer's channel names), not just the knob positions. See [Plugin Presets](Plugin-Presets).
+- **MIDI parameter control** -- Map hardware MIDI controllers to any plugin parameter with one-click learn. Continuous, toggle, and momentary modes with RT-safe processing.
+- **Crash-safe plugin hosting** -- Every third-party plugin runs in its own `zestbay-plugin-host` process, so a plugin that crashes or quits only takes itself down. ZestBay names the plugin and how it stopped, restarts it, and if it keeps dying offers to restart it or keep it off. You choose what happens to its audio meanwhile: stay silent, pass through the plugin with its processing off, or connect around it. Plugin discovery runs in the background so startup isn't held up.
+- **Per-plugin CPU load** -- A CPU usage window shows each plugin's DSP load over time, so you can see which effect is costing you.
+- **Built-in level meters** -- Put a meter on any wire, or snap it onto a node's port so the level shows under the port's name, to see where sound is flowing and what is silent. See [Level Meters](Level-Meters).
+- **Quick wiring** -- Drag a plugin onto a wire to insert it into that connection (Ctrl+Z takes it out again), remove a plugin and the wires on either side are joined back up, and set a default node so app streams without a rule are routed there.
+- **Auto-connect rules with learning and blocking** -- Manually connect two ports and ZestBay creates a patchbay rule; disconnect them and the rule updates. Block rules keep a source from ever reaching a target.
+- **Subgraphs and virtual devices** -- Group a plugin chain into one block, reuse it as a template, offer it to apps as a microphone or speaker, and create virtual sinks and sources without editing PipeWire config.
+- **Themes and wire styles** -- Five built-in palettes in dark and light, plus your own CSS themes that reload live, so ZestBay can follow pywal, matugen or any other generated colours. Draw wires curved, straight, stepped or as circuit traces that go around node cards and keep parallel wires in separate lanes. See [Themes](Themes) and [Wire styles](Graph-View#wire-styles).
+- **Full session persistence** -- Plugin instances, their parameters and state, on/off, bypass, wiring, MIDI mappings, subgraphs, virtual devices, layout, pins, viewport, window geometry, hidden nodes and rules all survive restarts.
+- **System tray with start-minimized** -- Run ZestBay as a background service. It starts hidden, keeps your routing rules active, and shows the window when you click the tray icon.
+
+## vs. Carla
+
+Carla is a full-featured plugin host and JACK patchbay. The differences are about scope and integration:
+
+- **PipeWire-native** -- ZestBay connects directly to PipeWire's native API, not through the JACK compatibility layer. Every PipeWire node (app streams, hardware devices, virtual sinks) appears naturally in the graph.
+- **Lightweight and focused** -- ZestBay is a patchbay first. There is no transport, no MIDI sequencing, no rack view. Plugins do get one shared [tempo](Plugin-Tempo) to sync to, but there is no play, stop or record. It hosts LV2, LADSPA, VST2, VST3, and CLAP plugins for inline effects processing with MIDI CC/note learn for hands-on parameter control from hardware controllers. If you need a full DAW-style plugin host environment with MIDI tracks and transport, use Carla. If you need persistent audio routing with inline effects and hardware knob control, ZestBay is simpler and faster to set up.
+- **Presets live on the node** -- Carla keeps plugin settings in its project files. In ZestBay your session is saved automatically, and each plugin node also has its own named presets next to its On / UI / Params buttons. They are stored once per plugin and shared by every instance of it, with an optional default for new instances, so setting up the fifth copy of a mixer or EQ is one click instead of re-entering its values.
+- **Hands-on recovery** -- A **Restart PipeWire** item in the menu restarts PipeWire, PipeWire-Pulse and WirePlumber when a device drops out or something wedges. ZestBay reconnects and restores its plugins and links by itself.
+- **No runtime dependencies beyond Qt6, PipeWire, X11 and the LV2 libraries** -- No Python, no suil, no Qt5. GTK3 is optional and only needed for LV2 plugins whose UI is built with it. ZestBay ships its main binary, a small `zestbay-plugin-host` that runs each plugin in its own process without loading Qt, and a `zestbay-ui-bridge` helper that can run LV2 plugin UIs in a separate process.
+- **Rust** -- Memory-safe core with lock-free DSP-to-UI communication. The RT audio callback uses raw pointers only where PipeWire's filter API requires it.
+
+## vs. Helvum, PatchMatrix, and other GTK patchbays
+
+- **LV2, VST2, VST3, and CLAP plugin hosting** -- Most PipeWire patchbays only visualize and connect. ZestBay can host plugins from all five plugin formats inline.
+- **Plugin presets, MIDI control and per-plugin CPU load** -- These only make sense once plugins are hosted: save and reuse a plugin's settings across instances (with an optional default for new ones), drive parameters from a hardware controller, and see what each plugin costs. See [Plugin Presets](Plugin-Presets) and [MIDI Parameter Control](MIDI-and-Keyboard-Control#midi-control).
+- **Subgraphs and virtual devices** -- Group a plugin chain into one reusable block, offer it to apps as a microphone or speaker, and create virtual sinks and sources from the UI.
+- **Auto-connect and block rules** -- Define patterns that automatically wire things up when nodes appear, or keep them apart. Other tools require manual reconnection every time.
+- **Qt6/QML** -- Native look and feel on KDE Plasma and other Qt-based desktops, with dark and light themes that follow the desktop, built-in palettes and [custom CSS themes](Themes#custom-themes).
