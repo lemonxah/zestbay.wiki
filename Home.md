@@ -56,5 +56,6 @@ This wiki is the full manual. The [README](https://github.com/lemonxah/zestbay#r
 - [How ZestBay compares](Comparison) with qpwgraph, Carla and Helvum
 - [Building from Source](Building-from-Source), including the test suites
 - [Architecture](Architecture)
+- [License, name and logo](Name-and-Logo)
 
 Found a bug or want a feature? Open an [issue](https://github.com/lemonxah/zestbay/issues), or use **Report an issue** and **Request a feature** in **About ZestBay**. Project page: [zestworx.com/zestbay](https://zestworx.com/zestbay).

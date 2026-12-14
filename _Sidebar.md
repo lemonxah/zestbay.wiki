@@ -35,3 +35,4 @@
 - [Comparison](Comparison)
 - [Building from Source](Building-from-Source)
 - [Architecture](Architecture)
+- [Name and Logo](Name-and-Logo)
