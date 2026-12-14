@@ -84,16 +84,15 @@ ZestBay's tray icons use the StatusNotifierItem standard. Your panel needs a tra
 
 ### If no tray icon shows up
 
-ZestBay creates its tray icon once, when it starts. If no tray is running at that moment, ZestBay logs `Failed to create system tray icon` and runs on without one until the next start.
+If ZestBay starts before your bar or panel, the icon appears as soon as the panel's tray comes up. You don't need to restart ZestBay or start it after the panel.
 
-- Make sure your bar or panel starts before ZestBay.
-- If ZestBay started first, run `zbctl restart` once the bar is up.
+- Check that your bar has a tray that supports StatusNotifierItem (on Waybar, the `tray` module).
 - With **Start minimized to tray** or **Close to tray** on and no tray icon, the window can end up hidden with nothing to click. Run `zbctl show` or `zestbay` to get it back.
 - If your desktop has no tray at all, start ZestBay with `--no-tray` and use `zbctl` to show and hide it.
 
 ### Hyprland with Waybar
 
-Waybar shows the icons when its `tray` module is in your bar. Start Waybar before ZestBay in your `exec-once` lines.
+Waybar shows the icons when its `tray` module is in your bar. The order of your `exec-once` lines doesn't matter: if ZestBay starts first, its icons appear once Waybar is up.
 
 On Hyprland, ZestBay treats scrolling the other way round from Plasma. If it feels backwards in your bar, turn on **Reverse tray scroll**. The [volume pop-up](Volume-Control#the-volume-pop-up) is a notification here, so it needs a notification daemon running.
 

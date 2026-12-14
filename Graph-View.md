@@ -233,14 +233,15 @@ When you remove a plugin that has as many audio inputs as outputs, whatever fed 
 | To select | Do this |
 |-----------|---------|
 | A wire or block line | Click it |
-| Nodes | **Ctrl+click** each one, or draw a selection box |
+| A node | Click it |
+| Several nodes | **Ctrl+click** each one, or draw a selection box |
 | More, or fewer | **Ctrl+click** adds or removes a node, wire or block line |
 | Everything in an area | Drag a box on empty canvas (in Select mode, or with **Shift** in Pan mode). It takes every node and wire it touches |
 | Add a box to what you have | Hold **Ctrl** (or **Shift** in Select mode) when you start the box |
 | All nodes and wires | **Ctrl+A** or **Select all** in the canvas menu |
 | Nothing | **Esc**, or click empty canvas |
 
-A plain click on a node does not select it; it starts a move and clears the selection. Selected nodes get an accent ring.
+A plain click on a node selects that node and nothing else. Selected nodes get an accent ring.
 
 ## Moving nodes
 
@@ -286,7 +287,7 @@ A pinned node keeps its place: **Auto layout** never moves it, and when cards ar
 
 - Click the pin icon in the node's header, or right-click › **Pin** / **Unpin**.
 - You can still drag a pinned node yourself.
-- Plugin nodes, meters included, are pinned automatically when they appear, so Auto layout leaves your plugin chains where you put them.
+- Plugin nodes, meters included, are pinned automatically when you add them, so Auto layout leaves your plugin chains where you put them. Unpin one and it stays unpinned, also after a restart.
 
 ## Auto layout
 

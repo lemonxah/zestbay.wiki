@@ -176,7 +176,7 @@ Open the menu button at the right end of the toolbar and pick **Manage pluginsâ€
 
 The list on the left is sorted by name and shows each plugin's name, its state (**Active**, **Off** or **Bypassed**) and how many parameters it has. Click one to see its details on the right:
 
-- Its name, and badges for **off**, **bypassed** or a run state such as **stopped** (see [Run states](#run-states)).
+- Its name, a badge with its format (**LV2**, **LADSPA**, **VST2**, **VST3** or **CLAP**), and badges for **off**, **bypassed** or a run state such as **stopped** (see [Run states](#run-states)).
 - Its URI or ID.
 - **Start**, for a plugin that was stopped or kept off after crashing. It reads **Run again** for a plugin in crash bypass.
 - **Reset params** puts every parameter back to its default.

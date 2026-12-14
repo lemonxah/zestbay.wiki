@@ -32,7 +32,7 @@ Good to know:
 |---------|---------|--------------|
 | **Start minimized to tray** | Off | Starts ZestBay with the window hidden. Show it from the tray icon. |
 | **Close to tray** | Off | The window's close button hides ZestBay instead of quitting. Quit from the tray menu. |
-| **Auto-learn patchbay rules** | On | Creates or updates a [patchbay rule](Patchbay-Rules) whenever you connect two ports by hand, so the connection comes back next time. |
+| **Auto-learn patchbay rules** | On | Creates or updates a [patchbay rule](Patchbay-Rules) whenever you connect or disconnect two ports by hand, so your routing comes back the same next time. Off, rules only change when you edit them yourself. |
 | **When a plugin keeps crashing** | Stay silent | What happens to audio routed into a plugin that crashed twice within 30 seconds and is no longer restarted. Choices: **Stay silent**, **Bypass**, **Direct**. |
 
 **When a plugin keeps crashing** in more detail:

@@ -72,7 +72,7 @@ Connections that other programs make (WirePlumber, qpwgraph, the apps themselves
 
 Turn auto-learn off in **Preferences › General › Auto-learn patchbay rules** if you'd rather write every rule yourself. Two things to know:
 
-- Disconnecting a wire in ZestBay still removes that port pair from a learned rule, even with auto-learn off.
+- With auto-learn off, disconnecting a wire doesn't change your rules either. If a rule still covers that pair, the rules connect it again, so edit or disable the rule instead.
 - Disconnecting never changes a rule that uses heuristic matching (one without port mappings, such as a rule you added by hand). If such a rule still covers the pair, the rules connect it again. Disable or delete the rule instead.
 
 ## Matching node names
@@ -211,7 +211,7 @@ You can also apply them at once with **Apply rules now** (in the Patchbay Rules 
 - It deletes all your existing connect rules. Block rules are kept.
 - Video connections are left out.
 
-From the Patchbay Rules window it asks first. **☰ › Snapshot connections** in the toolbar menu does it straight away, without asking, so save a backup first if you might want your old rules back. From a terminal: `zbctl rules snapshot --yes`.
+Both the button in the Patchbay Rules window and **☰ › Snapshot connections…** in the toolbar menu ask first. Save a backup before you confirm if you might want your old rules back. From a terminal: `zbctl rules snapshot --yes`.
 
 ## Backups
 

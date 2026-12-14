@@ -34,7 +34,7 @@ Zoom goes from 25 % to 300 %. See [Moving around](Graph-View#moving-around) for 
 | Key or gesture | Action |
 |----------------|--------|
 | Click a wire or block line | Select it (and nothing else) |
-| Click a node | Start moving it; this clears the selection rather than selecting the node |
+| Click a node | Select it (and nothing else). Dragging it moves it |
 | Ctrl+click | Add a node, wire or block line to the selection, or take it out |
 | Drag a box on empty canvas | Select every node and wire the box touches (in Select mode, or with Shift in Pan mode) |
 | Ctrl (or Shift in Select mode) when you start the box | Add the box to the current selection |

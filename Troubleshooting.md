@@ -144,7 +144,7 @@ Fix it one of these ways:
 - **Turn Exclusive mode off:** menu (☰) › **Exclusive mode**. Rules then only add links and never remove any.
 - **Change the rule:** open **Rules**, find the source and turn off its switch to disable the rule, or press its bin button (**Delete rule**).
 
-If you turned off **Preferences › General › Auto-learn patchbay rules**, links you make by hand in ZestBay are not learned either, so in Exclusive mode they are removed too for a source that already has rules. Turn learning back on, or add the rule with **Add rule** in the rules window.
+If you turned off **Preferences › General › Auto-learn patchbay rules**, links you make or remove by hand in ZestBay don't change your rules, so in Exclusive mode a new link is removed again for a source that already has rules, and a link you removed comes back if a rule covers it. Turn learning back on, or add the rule with **Add rule** in the rules window.
 
 When ZestBay and another tool keep fighting over the same link, ZestBay stops removing it after the third time in 30 seconds. The log then says the link `keeps being re-created`.
 
@@ -178,7 +178,7 @@ If your rule set went wrong, the rules window has **Backups…** to restore an e
 
 ZestBay's tray icon is a StatusNotifierItem, the kind KDE Plasma and Waybar's `tray` module show. Your panel needs a tray that supports it. Stock GNOME shows none without an AppIndicator extension.
 
-- **ZestBay started before your panel.** If no tray is there when ZestBay starts, it runs without the icon. This happens when both are started at login and ZestBay wins the race. Start ZestBay after the panel (on Hyprland, put it after Waybar in `exec-once`), or run `zbctl restart` once the panel is up.
+- **Your panel has no StatusNotifierItem tray.** On Waybar, add the `tray` module to your bar. If ZestBay started before the panel, the icon shows up by itself once the tray is there.
 - **It was started with `--no-tray`.** Then there is no icon, and closing the window quits.
 
 Without a tray icon you can still reach a hidden window: run `zestbay` again or `zbctl show`. See [System Tray](System-Tray).

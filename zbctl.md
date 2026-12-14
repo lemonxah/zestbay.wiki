@@ -556,7 +556,7 @@ zbctl vdev remove VDEV
 | `zbctl vdev set "Comms Sink" --name "Calls" --channels 4` | Rename it or change its channels |
 | `zbctl vdev remove Calls` | Remove it |
 
-Channels go from 1 to 64.
+Channels go from 1 to 16.
 
 ### show, hide and toggle
 
