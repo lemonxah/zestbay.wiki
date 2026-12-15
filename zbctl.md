@@ -75,10 +75,11 @@ A loaded plugin can be given as:
 
 A plugin parameter can be given as its symbol (`low_gain`), its name (`Low`), its name folded (`low_cut` for "Low Cut"), or its port index (`4`). `zbctl param PLUGIN` lists them.
 
-### Rule ids and virtual devices
+### Rule ids, virtual devices and subgraphs
 
 - A rule is given by its id or the start of it: `zbctl rules` shows the first eight characters, and those are usually enough.
 - A virtual device is given by its id, its name, or a part of its name.
+- A subgraph is given by its id, its name, its name folded the [OSC way](OSC-Remote-Control#names-in-addresses), or a part of its name.
 
 ## Command reference
 
@@ -103,6 +104,7 @@ A plugin parameter can be given as its symbol (`low_gain`), its name (`Low`), it
 | [`rules`](#rules) | Show the patchbay rules or switch them on and off |
 | [`rule`](#rule) | Enable, disable, toggle or remove one rule |
 | [`sessions`, `session`](#sessions-and-session) | List, show, switch, create or delete sessions |
+| [`subgraph`](#subgraph) | List the subgraphs, or bypass one |
 | [`vdev`](#vdev) | List, add, change or remove virtual devices |
 | [`show`, `hide`, `toggle`](#show-hide-and-toggle) | The window |
 | [`restart`](#restart) | Restart ZestBay |
@@ -539,6 +541,23 @@ A switch is refused when the session doesn't exist, is already open, when anothe
 
 While a switch is running, every command that changes something is refused with "ZestBay is switching sessions; try again in a moment." Commands that only read still work.
 
+### subgraph
+
+```sh
+zbctl subgraph [list]
+zbctl subgraph bypass SUBGRAPH [on|off|toggle]
+zbctl subgraph unbypass SUBGRAPH
+```
+
+| Form | What it does |
+|------|--------------|
+| `zbctl subgraph` (or `zbctl subgraphs`) | List the [subgraphs](Subgraphs-and-Virtual-Devices): bypassed or on, how many plugins, the name, and the subgraph it is in |
+| `zbctl subgraph bypass Listen` | [Bypass](Subgraphs-and-Virtual-Devices#bypass-a-subgraph) every plugin in "Listen", nested subgraphs included |
+| `zbctl subgraph unbypass Listen` | Stop bypassing it. Plugins you bypassed yourself stay bypassed |
+| `zbctl subgraph bypass Listen toggle` | Switch between the two, for a key binding |
+
+A plugin bypassed by its subgraph shows as `bypassed` in `zbctl plugins`, with `(by its subgraph)` after its name.
+
 ### vdev
 
 ```sh
@@ -621,7 +640,8 @@ The most useful fields:
 | `node` | The same as one entry of `nodes`, plus `ports` (each with `id`, `name`, `direction`, `media` and `links`) and `plugin` |
 | `volume`, `master`, `master --mute` | `node`, `id`, `key`, `volume` (0.0 to 1.0), `db` (`null` when silent), `muted`, `hw`, and `param` for a plugin volume |
 | `mute` | `node`, `id`, `muted`, `hw` |
-| `plugins` | A list. Each plugin has `id`, `key` (its OSC key), `name`, `stableId`, `uri`, `format`, `nodeId`, `enabled`, `bypassed`, `state`, `preset`, `latency`, `delay`, `overruns` |
+| `plugins` | A list. Each plugin has `id`, `key` (its OSC key), `name`, `stableId`, `uri`, `format`, `nodeId`, `enabled`, `bypassed` (its own Bypass), `subgraphBypassed` (bypassed by a subgraph it is in), `state`, `preset`, `latency`, `delay`, `overruns` |
+| `subgraph`, `subgraph bypass` | One subgraph, or a list of them. Each has `id`, `name`, `parent` (the name of the subgraph it is in, or `null`), `bypassed`, `bypassedAbove` (a subgraph around it is bypassed), `plugins` (including nested ones) and `nested` |
 | `param PLUGIN PARAM` | `plugin`, and `param` with `index`, `symbol`, `name`, `value`, `min`, `max`, `default`, `toggle`, and `output: true` for an output |
 | `param PLUGIN` | `plugin`, `params` and `outputs` |
 | `tempo` | `bpm`, `beatsPerBar`, `beatUnit`, `followGraph`, `graph` (the graph's tempo, or `null`), and `effective` (the one plugins use) |

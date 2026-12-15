@@ -75,7 +75,7 @@ From top to bottom:
 - **Volume row** on nodes that have a volume: a mute button, a slider and the level. Devices with a hardware mixer also get an **HW** row. See [Volume control](Volume-Control).
 - **Profile row** on sound card outputs: the current device profile (see [Device profiles](#device-profiles)).
 - On plugins: the **preset row** (preset name, **Save**) and the footer buttons **On**/**Off**, **Bypass**, **UI** and **Params** (see [Plugin hosting](Plugin-Hosting) and [Plugin presets](Plugin-Presets)).
-- On subgraphs: an **Open subgraph** button.
+- On subgraphs: a **Bypass** button and an **Open subgraph** button (see [Bypass a subgraph](Subgraphs-and-Virtual-Devices#bypass-a-subgraph)).
 
 Meters look different: see [Level meters](Level-Meters).
 

@@ -67,6 +67,11 @@ ZestBay tries these in order:
 
 `/zestbay/plugin/<plugin>/params` lists every parameter with its symbol and name.
 
+### `<subgraph>`
+
+- The subgraph's name, folded.
+- Or its id, exactly as it is (`zbctl --json subgraph` shows it as `id`).
+
 ### `<node>`
 
 Only nodes that have a volume can be named: devices and streams with a PipeWire volume, and plugins that have a [volume parameter](Volume-Control). ZestBay tries these in order:
@@ -93,6 +98,12 @@ Every address starts with `/zestbay/`. Unknown addresses and messages with the w
 | `/zestbay/plugin/<plugin>/preset` | a string | Apply a saved [preset](Plugin-Presets) by its exact name. This is the same as picking it in the UI, port names included. The plugin has to be running. |
 | `/zestbay/plugin/<plugin>/params` | none | Query: list the plugin's parameters. |
 | `/zestbay/plugins` | none | Query: list the loaded plugins. |
+
+### Subgraphs
+
+| Address | Arguments | What it does |
+|---------|-----------|--------------|
+| `/zestbay/subgraph/<subgraph>/bypass` | `1` or `0`; none means `1` | [Bypass](Subgraphs-and-Virtual-Devices#bypass-a-subgraph) every plugin in the subgraph, nested subgraphs included, or stop bypassing them. Plugins you bypassed yourself stay bypassed. |
 
 ### Volume
 

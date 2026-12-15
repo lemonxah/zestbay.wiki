@@ -58,7 +58,7 @@ These sit in `~/.config/zestbay/sessions/<name>/`, or in the folder you gave wit
 | `rules.json` | [Patchbay rules](Patchbay-Rules): connect and block rules, with their patterns, types, port mappings and on/off state |
 | `rule_backups/` | [Rule backups](Patchbay-Rules#backups), one `.json` file each, named `<date>_<time>_<name>.json` |
 | `default_node.txt` | The [default node](Patchbay-Rules#the-default-node), as its type and name, for example `Sink:Speakers` |
-| `subgraphs.json` | [Subgraphs](Subgraphs-and-Virtual-Devices): name, channels, MIDI and device options, member plugins, parent subgraph, and the zoom and position inside each one |
+| `subgraphs.json` | [Subgraphs](Subgraphs-and-Virtual-Devices): name, channels, MIDI and device options, member plugins, parent subgraph, whether it is bypassed, and the zoom and position inside each one |
 | `virtual_devices.json` | [Virtual devices](Subgraphs-and-Virtual-Devices#virtual-devices): name, type and channels |
 | `midi_mappings.json` | MIDI CC and note mappings to plugin parameters |
 | `volume.json` | Plugin parameters used as volumes, the master volume node, the nodes with a tray volume icon, and each icon's style, colour and letter |

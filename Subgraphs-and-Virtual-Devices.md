@@ -4,7 +4,7 @@ A subgraph packs a chain of plugins into one card with its own inputs and output
 
 ### What a subgraph looks like
 
-On the graph a subgraph is a green card with the subgraph's name. Its header shows how many plugins it holds (**2/3** when one of them is missing), and **DEV** when it is shown to apps as a device. At the bottom is an **Open subgraph** button. Its pins are the subgraph's inputs on the left and its outputs on the right, and you wire them like any other node.
+On the graph a subgraph is a green card with the subgraph's name. Its header shows how many plugins it holds (**2/3** when one of them is missing), and **DEV** when it is shown to apps as a device. At the bottom are a **Bypass** button and an **Open subgraph** button. Its pins are the subgraph's inputs on the left and its outputs on the right, and you wire them like any other node.
 
 Inside a subgraph you see:
 
@@ -91,6 +91,17 @@ A nested subgraph can't be shown to apps as a device. Its parent can.
 Right-click its card › **Edit subgraph…** to change the name, the channels, MIDI and the device options. Click **Save**.
 
 ZestBay keeps the wires on the channels that still exist, so going from 2 channels to 4 keeps the first two connected. Rules that name the subgraph are updated to its new name and ports.
+
+### Bypass a subgraph
+
+Click **Bypass** on a subgraph's card, or right-click the card › **Bypass subgraph**. Every plugin in the subgraph is bypassed, including the plugins in subgraphs nested in it, so audio passes through them unprocessed. The button stays lit while the subgraph is bypassed. Click it again, or right-click › **Stop bypassing**, to turn the plugins back on.
+
+- Each plugin keeps its own **Bypass** setting. A plugin you bypassed yourself stays bypassed when the subgraph is no longer bypassed; the others go back to processing.
+- Inside a bypassed subgraph, each plugin's **Bypass** button is tinted to show that the subgraph bypasses it. The card of a nested subgraph is tinted the same way while a subgraph around it is bypassed.
+- Bypassed plugins still pass audio, so this is not a mute. To silence a chain, switch a plugin in it **Off**, or mute the node it plays into.
+- The bypass is saved in the session, and a duplicate or a template of the subgraph keeps it.
+
+From a terminal: `zbctl subgraph bypass Listen`, `zbctl subgraph unbypass Listen`, or `zbctl subgraph bypass Listen toggle` for a key binding. Over OSC: `/zestbay/subgraph/listen/bypass` with `1` or `0`. See [zbctl](zbctl#subgraph) and [OSC Remote Control](OSC-Remote-Control#subgraphs).
 
 ### Show a subgraph to apps as a device
 
