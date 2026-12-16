@@ -14,6 +14,9 @@ To use another folder, start ZestBay with `--config-dir /path/to/folder`, or set
 ├── hw_volume.json
 ├── themes/
 ├── subgraph_templates/
+├── extensions/
+├── extension-data/
+├── extensions.json
 ├── current_session
 └── sessions/
     ├── default/
@@ -43,6 +46,9 @@ These sit directly in `~/.config/zestbay/`.
 | `hw_volume.json` | The hardware volume levels remembered per device, when **Remember hardware volume** is on (see [Volume Control](Volume-Control)) |
 | `themes/` | Your [custom themes](Themes#custom-themes), one `.css` file each |
 | `subgraph_templates/` | Saved [subgraph templates](Subgraphs-and-Virtual-Devices#duplicate-a-subgraph-or-save-it-as-a-template), one `.json` file each |
+| `extensions/` | Installed [extensions](Extensions), one folder each with an `extension.json` |
+| `extension-data/` | Settings and data that extensions keep, one folder per extension (for example the device triggers' `triggers.json`) |
+| `extensions.json` | Which extensions are switched on |
 | `current_session` | The name of the session that opens when ZestBay starts (see [Sessions](Sessions#which-session-opens-at-start)) |
 | `sessions/` | One folder per session |
 

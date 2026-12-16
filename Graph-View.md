@@ -22,7 +22,7 @@ The graph view is the main window of ZestBay. It shows your whole PipeWire graph
 | First density menu | **Graph density** (see [Density and size](#density-and-size)) |
 | Second density menu | **Card density** |
 | **Preferences** | Opens Preferences (see [Preferences](Preferences)) |
-| Menu (☰) | **Enable rules**, **Exclusive mode**, **Apply rules now**, **Snapshot connections**, **Snap to grid**, **Manage plugins…**, **MIDI mappings…**, **CPU usage…**, **Restart PipeWire…**, **Keyboard shortcuts…**, **About ZestBay**, **Quit** |
+| Menu (☰) | **Enable rules**, **Exclusive mode**, **Apply rules now**, **Snapshot connections**, **Snap to grid**, **Manage plugins…**, **Extensions…**, **MIDI mappings…**, **CPU usage…**, **Restart PipeWire…**, **Keyboard shortcuts…**, **About ZestBay**, **Quit** |
 
 ### On the canvas
 

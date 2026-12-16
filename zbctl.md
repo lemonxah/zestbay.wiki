@@ -106,6 +106,9 @@ A plugin parameter can be given as its symbol (`low_gain`), its name (`Low`), it
 | [`sessions`, `session`](#sessions-and-session) | List, show, switch, create or delete sessions |
 | [`subgraph`](#subgraph) | List the subgraphs, or bypass one |
 | [`vdev`](#vdev) | List, add, change or remove virtual devices |
+| [`ext`](#ext) | Search, install and uninstall extensions, switch one on or off, or run one of its actions |
+| [`notify`](#notify) | Show a desktop notification |
+| [`watch`](#watch) | Print changes as they happen |
 | [`show`, `hide`, `toggle`](#show-hide-and-toggle) | The window |
 | [`restart`](#restart) | Restart ZestBay |
 | [`quit`](#quit) | Quit ZestBay |
@@ -577,6 +580,55 @@ zbctl vdev remove VDEV
 
 Channels go from 1 to 16.
 
+### ext
+
+```sh
+zbctl ext [list]
+zbctl ext enable EXTENSION
+zbctl ext disable EXTENSION
+zbctl ext restart EXTENSION
+zbctl ext run EXTENSION ACTION
+zbctl ext search [WORD...] [--refresh]
+zbctl ext install EXTENSION
+zbctl ext uninstall EXTENSION
+```
+
+| Form | What it does |
+|------|--------------|
+| `zbctl ext` (or `zbctl extensions`) | List the installed [extensions](Extensions): name, version, state, what they may do, and the actions of the running ones |
+| `zbctl ext enable chain-switcher` | Switch it on and start it. ZestBay starts it again each time it starts. |
+| `zbctl ext disable chain-switcher` | Stop it and switch it off |
+| `zbctl ext restart chain-switcher` | Stop it and start it again, also after it kept stopping |
+| `zbctl ext run chain-switcher next` | Run one of its actions. Bind this to a key in your desktop's settings. |
+| `zbctl ext search tray` | Search the [extension list](Extensions#install-an-extension) by name, author, description and tags. Without words it lists all of it. `--refresh` downloads the list again. |
+| `zbctl ext install chain-switcher` | Download it from the list and check it. It stays off until you `enable` it. For one you have, this updates it, and restarts it if it is on. Waits until it is done; exits with 1 if it failed. |
+| `zbctl ext uninstall chain-switcher` | Stop it and delete it. Its settings are kept. |
+
+EXTENSION is the extension's id (its folder name) or its name. `install` takes the id as the list shows it.
+
+### notify
+
+```sh
+zbctl notify TITLE [BODY]
+```
+
+Show a desktop notification from ZestBay, for example at the end of a script.
+
+### watch
+
+```sh
+zbctl watch [EVENT...]
+```
+
+Keeps running and prints a line each time something changes: a node, plugin, subgraph or link is added, changed or removed, or the status changes (session, default node, rules). Give event families such as `plugin` or `subgraph`, or single events such as `node-added`, to see only those. `--json` prints each event as one line of JSON, the same as an [extension](Extensions#events) gets.
+
+```sh
+zbctl watch plugin subgraph
+zbctl --json watch status | jq --unbuffered .status.session
+```
+
+It stops with status 1 when ZestBay quits, or when you press Ctrl+C.
+
 ### show, hide and toggle
 
 ```sh
@@ -794,6 +846,8 @@ echo '{"cmd":"status"}' | socat -t 2 - UNIX-CONNECT:"$XDG_RUNTIME_DIR/zestbay/co
 ```
 
 The reply is `{"ok":true,"data":{...}}`, where `data` is what `zbctl --json` prints, or `{"ok":false,"error":"..."}`. For everything else, calling `zbctl --json` from your program is simpler.
+
+A program that stays connected can also get events and add menu items; see [Extensions](Extensions#writing-an-extension).
 
 ## See also
 

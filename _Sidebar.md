@@ -24,6 +24,7 @@
 - [Sessions](Sessions)
 - [OSC Remote Control](OSC-Remote-Control)
 - [zbctl](zbctl)
+- [Extensions](Extensions)
 - [System Tray](System-Tray)
 - [Themes](Themes)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)

@@ -24,6 +24,7 @@ Scrolling and muting show the [volume pop-up](Volume-Control#the-volume-pop-up).
 | **Patchbay rules…** | Opens the window and the [rules](Patchbay-Rules) editor |
 | **Rules enabled** | Switches the patchbay rules on or off |
 | **Exclusive mode** | Switches [Exclusive mode](Patchbay-Rules) on or off. Greyed out while the rules are off. |
+| Extension menus | One submenu for each running [extension](Extensions) that adds tray items, named after the extension, or its items straight in the menu. Only there when an extension adds some. |
 | **Preferences…** | Opens the window and [Preferences](Preferences) |
 | **Quit** | Quits ZestBay |
 

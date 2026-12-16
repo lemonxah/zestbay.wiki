@@ -30,7 +30,7 @@ From left to right:
 - Snap to grid and the grid size.
 - Graph density and card density: how far apart nodes sit, and how big the cards are.
 - The gear button opens **Preferences**.
-- The menu button (☰) holds **Enable rules**, **Exclusive mode**, **Apply rules now**, **Manage plugins…**, **CPU usage…**, **Restart PipeWire…**, **Keyboard shortcuts…**, **About ZestBay** and **Quit**.
+- The menu button (☰) holds **Enable rules**, **Exclusive mode**, **Apply rules now**, **Manage plugins…**, **Extensions…**, **CPU usage…**, **Restart PipeWire…**, **Keyboard shortcuts…**, **About ZestBay** and **Quit**.
 
 On a narrow window the view controls move to a second row.
 

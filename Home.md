@@ -44,6 +44,7 @@ This wiki is the full manual. The [README](https://github.com/lemonxah/zestbay#r
 | [Sessions](Sessions) | Several complete setups, switching live, RaySession, NSM and Agordejo |
 | [OSC Remote Control](OSC-Remote-Control) | Control plugins and volumes from TouchOSC, scripts or a stage controller |
 | [zbctl](zbctl) | The command-line tool for scripts, key bindings and status bars |
+| [Extensions](Extensions) | Programs that add tray and node menu items and react to changes |
 | [System Tray](System-Tray) | Running in the background, the tray menu |
 | [Themes](Themes) | Built-in palettes and your own CSS themes, pywal and matugen |
 | [Keyboard Shortcuts](Keyboard-Shortcuts) | Every shortcut on the canvas |

@@ -72,6 +72,10 @@ ZestBay tries these in order:
 - The subgraph's name, folded.
 - Or its id, exactly as it is (`zbctl --json subgraph` shows it as `id`).
 
+### `<extension>`
+
+- The [extension's](Extensions) id (its folder name), or its name.
+
 ### `<node>`
 
 Only nodes that have a volume can be named: devices and streams with a PipeWire volume, and plugins that have a [volume parameter](Volume-Control). ZestBay tries these in order:
@@ -104,6 +108,12 @@ Every address starts with `/zestbay/`. Unknown addresses and messages with the w
 | Address | Arguments | What it does |
 |---------|-----------|--------------|
 | `/zestbay/subgraph/<subgraph>/bypass` | `1` or `0`; none means `1` | [Bypass](Subgraphs-and-Virtual-Devices#bypass-a-subgraph) every plugin in the subgraph, nested subgraphs included, or stop bypassing them. Plugins you bypassed yourself stay bypassed. |
+
+### Extensions
+
+| Address | Arguments | What it does |
+|---------|-----------|--------------|
+| `/zestbay/ext/<extension>/<action>` | none or `1`; `0` is ignored | Run one of a running [extension's](Extensions) actions. `0` is ignored so a button runs it once, on press. |
 
 ### Volume
 
