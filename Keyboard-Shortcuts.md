@@ -15,7 +15,6 @@ If a canvas key does nothing, move the pointer over the graph and try again.
 | Ctrl+wheel | Do the other one: pan in Zoom mode, zoom in Pan mode |
 | Shift+wheel, tilting wheel, sideways touchpad swipe | Pan sideways |
 | Touchpad two-finger scroll | Pan, in both modes |
-| Pinch | Zoom, on a touchpad or touchscreen |
 | Middle-drag | Pan |
 | Left-drag on empty canvas | Pan, or draw a selection box when **Drag on empty canvas** is **Select** |
 | Shift (hold, then drag on empty canvas) | Do the other one: select instead of pan, or pan instead of select |

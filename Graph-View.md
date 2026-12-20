@@ -48,7 +48,7 @@ The graph view is the main window of ZestBay. It shows your whole PipeWire graph
 
 ### Kinds and colours
 
-Each node has a small coloured chip with an icon at the left of its title. The colour tells you what kind of node it is.
+Each node has a small coloured chip with an icon at the left of its title. The colour tells you what kind of node it is. These are the colours of the Zest palette; other palettes and your own themes bring theirs.
 
 | Colour | Kind |
 |--------|------|
@@ -117,7 +117,7 @@ Type in **Search nodes and ports** (or press **Ctrl+F**). Matching is case-insen
 
 ### Zoom
 
-- Scroll the wheel (in Zoom mode) or pinch on a touchpad or touchscreen. Wheel zoom centres on the pointer.
+- Scroll the wheel (in Zoom mode), or hold **Ctrl** and scroll. Wheel zoom centres on the pointer.
 - **Ctrl+=** (or **Ctrl++**) and **Ctrl+-** zoom in and out around the middle of the view; **Ctrl+0** resets to 100 %.
 - The top bar's **−**, **+** and percentage buttons do the same.
 - Zoom goes from 25 % to 300 %.
@@ -132,7 +132,6 @@ Choose what the wheel does with the **Scroll** switch in the top bar, or **Prefe
 | Ctrl+wheel | Pan up and down | Zoom |
 | Shift+wheel, tilting wheel, sideways touchpad swipe | Pan sideways | Pan sideways |
 | Touchpad two-finger scroll | Pan | Pan |
-| Pinch | Zoom | Zoom |
 
 Over a node's volume slider the wheel changes the volume instead (see [Volume control](Volume-Control)).
 
@@ -304,11 +303,11 @@ Auto layout arranges the graph by signal flow, sources on the left and sinks on 
 ## Where new nodes appear
 
 - A node that has been on the graph before goes back to its saved place. If that spot is now taken, it moves to the nearest free one.
-- A plugin you add from the canvas menu goes where you right-clicked; from the top bar's **Add plugin**, in the middle of the view. If there is no room nearby, it follows the pointer until you click to put it down (or press **Esc** to leave it where it is).
+- A plugin you add from the canvas menu goes where you right-clicked, or to the nearest free place; from the top bar's **Add plugin**, in the middle of the view. It keeps a ring around it, with a ping every few seconds, until you move it or use it. While it is out of view, a **New: name** marker at the edge of the canvas points to it.
 - An app stream that a rule connects goes beside the node it is wired to, stacked with the others in that column.
 - A node without wires goes beside your default node if you have one, otherwise with its own kind (sources left, sinks right) in the part of the graph you are looking at.
 - Only the newcomer moves, and only in its first seconds. Anything you have placed or pinned stays put.
-- A new node pulses once. If it appeared out of view, a **New: name** marker at the edge of the canvas points to it for a few seconds; click the marker to go there.
+- Any other new node pulses once. If it appeared out of view, a **New: name** marker at the edge of the canvas points to it for a few seconds; click the marker to go there.
 
 ## Density and size
 
@@ -341,10 +340,17 @@ Two separate settings, each with **Compact**, **Normal** and **Spacious** preset
 
 **Gradient wires** (**Preferences › Graph**, off by default) fades each audio wire from the source node's colour to the destination's. MIDI and video wires keep their signal colours. This is most useful together with [node colours](#node-colours).
 
+## Moving sound
+
+Wires show where sound is flowing right now: light travels along a wire while sound moves through it, and silent wires stay still. Pick how it looks in **Preferences › Graph › Moving sound** or with the switch in the top bar: **Plasma** (default), **Comets**, **Pulse**, **Dots** or **Off**.
+
+- It takes the theme's accent colour. With **Gradient wires** on, it fades from one node's colour to the other's, like the wire. MIDI and video keep their signal colours.
+- A wire that touches no plugin cannot be listened to, so it moves while both of its ends are running, even if they are playing silence.
+
 ## Node colours
 
 1. Right-click a node › **Colour**.
-2. Pick **Teal**, **Blue**, **Green**, **Accent**, **Orange**, **Purple**, **Pink** or **Red**. **Default** removes it.
+2. Pick one of the theme's colours: **Hardware**, **Virtual**, **Subgraph**, **Accent**, **App**, **Plugin**, **MIDI** or **Destructive**. The dot beside each name shows how it looks in the current theme. **Default** removes it.
 
 The node gets a thin strip of that colour down its left edge and a faint tint in its header, and its kind chip takes the colour too. Colours follow the current palette, so they suit every theme. They are remembered per node.
 
@@ -447,6 +453,7 @@ Everything in **Preferences › Graph**, with defaults:
 | **Wire style** | Curved | Curved, Straight, Stepped, Circuit |
 | **Scroll wheel** | Zoom | Zoom, Pan |
 | **Drag on empty canvas** | Pan | Pan, Select |
+| **Moving sound** | Plasma | Off, Plasma, Comets, Pulse, Dots |
 | **Gradient wires** | Off | |
 | **Show media names** | Off | |
 | **Maximum node width** | 320 px | 184–640 px |

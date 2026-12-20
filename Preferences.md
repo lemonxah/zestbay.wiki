@@ -135,6 +135,7 @@ These change the [graph view](Graph-View).
 | **Card density** | Normal | How big the node cards are: **Compact**, **Normal** or **Spacious**. A shortcut for **Card row height**. |
 | **Card row height** | 22 px | The height of one port row, 16 to 32 px. The rest of the card follows it. |
 | **Wire style** | Curved | How wires are drawn: **Curved**, **Straight**, **Stepped** or **Circuit**. |
+| **Moving sound** | Plasma | How sound moving through a wire is drawn: **Plasma**, **Comets**, **Pulse**, **Dots** or **Off**. See [Moving sound](Graph-View#moving-sound). |
 | **Scroll wheel** | Zoom | What the scroll wheel does on the canvas: **Zoom** or **Pan**. Hold **Ctrl** to do the other one. |
 | **Drag on empty canvas** | Pan | What a left-drag on empty canvas does: **Pan** or **Select** (draw a selection box). Hold **Shift** to do the other one. |
 | **Gradient wires** | Off | Audio wires fade from the source node's colour to the destination's. |
@@ -155,7 +156,7 @@ Pixel values are at 100% zoom.
 
 **Wire style.** **Circuit** uses right angles with rounded corners and gives side-by-side wires their own lanes, which keeps dense graphs readable. See [Wire styles](Graph-View#wire-styles).
 
-**Scroll wheel.** Sideways scrolling (Shift+scroll, a tilting wheel or a touchpad swipe) always pans, and touchpad scrolling pans in both modes: pinch or Ctrl+scroll to zoom. The same switch is in the top bar.
+**Scroll wheel.** Sideways scrolling (Shift+scroll, a tilting wheel or a touchpad swipe) always pans, and touchpad scrolling pans in both modes: use Ctrl+scroll to zoom. The same switch is in the top bar.
 
 **Drag on empty canvas.** Press **W** on the canvas to switch between Pan and Select. Holding **Space** always pans, and so does a middle-drag.
 

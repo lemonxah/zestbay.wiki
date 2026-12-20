@@ -3,9 +3,10 @@
 **Runtime:**
 - PipeWire
 - ALSA library (libasound)
-- Qt6 (Base, Declarative)
 - lilv, LV2
-- libX11
+- libX11, libXcursor, libXi, libXrandr
+- libwayland-client, libxkbcommon
+- Vulkan loader and EGL (for drawing on the GPU)
 - D-Bus
 - GTK3 (optional, loaded only for LV2 plugin UIs built with GTK3)
 
@@ -14,22 +15,17 @@
 - Clang (libclang) and a C/C++ compiler
 - CMake
 - pkg-config
-- Development headers for the runtime libraries above. Qt must be Qt6: ZestBay does not build against Qt5
+- Development headers for PipeWire, ALSA, lilv, LV2, libX11 and D-Bus
+
+The interface is built with [iced](https://iced.rs), a Rust library that Cargo downloads and compiles into the binary, so there is no GUI toolkit to install. The Wayland, Vulkan, EGL and other window libraries are only needed when ZestBay runs, and a normal desktop already has them.
 
 ### Debian / Ubuntu
 
 ```sh
 # Build dependencies
 sudo apt install build-essential pkg-config cmake clang libclang-dev \
-    libpipewire-0.3-dev libasound2-dev qt6-base-dev qt6-base-private-dev \
-    qt6-declarative-dev qt6-declarative-private-dev liblilv-dev lv2-dev \
+    libpipewire-0.3-dev libasound2-dev liblilv-dev lv2-dev \
     libdbus-1-dev libx11-dev
-
-# QML modules ZestBay loads when it runs
-sudo apt install qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-dialogs \
-    qml6-module-qtquick-layouts qml6-module-qtquick-shapes \
-    qml6-module-qtquick-templates qml6-module-qtquick-window \
-    qml6-module-qtqml-models qml6-module-qtqml-workerscript
 ```
 
 The `rustc` package on Debian 13 and Ubuntu 24.04 is older than ZestBay needs, so install Rust with [rustup](https://rustup.rs) there.
@@ -38,15 +34,14 @@ The `rustc` package on Debian 13 and Ubuntu 24.04 is older than ZestBay needs, s
 
 ```sh
 sudo dnf install rust cargo clang cmake pkgconf-pkg-config pipewire-devel \
-    alsa-lib-devel qt6-qtbase-devel qt6-qtdeclarative-devel lilv-devel lv2-devel \
-    libX11-devel dbus-devel
+    alsa-lib-devel lilv-devel lv2-devel libX11-devel dbus-devel
 ```
 
 ### Arch Linux
 
 ```sh
 sudo pacman -S --needed base-devel rust clang cmake pipewire alsa-lib \
-    qt6-base qt6-declarative lilv lv2 libx11 dbus
+    lilv lv2 libx11 dbus
 ```
 
 Leave out `rust` if you manage your toolchain with `rustup`.
@@ -58,8 +53,6 @@ cargo build --release
 ```
 
 The binaries are at `target/release/zestbay`, `target/release/zestbay-plugin-host` and `target/release/zestbay-ui-bridge`.
-
-If the build stops in `cxx-qt-lib` with missing `QtQml/...` or `QtQuickControls2/...` headers and `qt5` in the include paths, it picked up Qt5 because the Qt6 development packages are not installed. Install them (see above), then run `cargo clean` and build again.
 
 ## Tests
 
@@ -79,7 +72,7 @@ just bench           # 48 and 96 kHz at 256, 128 and 64 frames with 5 to 30 plug
 just bench-baseline  # keep the last bench as the one later runs are compared with
 just test-plugins    # load every plugin installed on this machine, one after the other
 just test-plugins reverb   # only the plugins whose name or URI contains that word
-just preflight       # what a release must pass: cargo tests, QML tests, sanitizer tests, clippy, then the live tests
+just preflight       # what a release must pass: cargo tests, sanitizer tests, clippy, then the live tests
 ```
 
 `just release` runs `just preflight` first and stops before it changes anything if a test fails or if there are uncommitted changes.
@@ -125,8 +118,14 @@ Command-line options (`zestbay --help` lists them too; an unknown option prints 
 | `--list-sessions` | Print the saved sessions (`*` marks the one that opens by default) and exit |
 | `--list-plugin-paths` | Print the folders searched for each plugin format and exit |
 | `--completions <shell>` | Print a completion script for `bash`, `zsh`, `fish`, `elvish` or `powershell` |
-| `-- <Qt options>` | Everything after `--` is left for Qt, e.g. `zestbay -- -platform xcb` |
 
 While ZestBay runs, control it from the terminal with [`zbctl`](zbctl). Starting `zestbay` a second time shows the running window instead of opening another copy.
 
 Options given on the command line apply to that run only and are never saved. `RUST_LOG=debug zestbay` also still works.
+
+Two environment variables change how the windows are opened and drawn, which helps when a graphics driver misbehaves:
+
+| Command | Effect |
+|---------|--------|
+| `ICED_BACKEND=tiny-skia zestbay` | Draw on the CPU and leave the GPU alone |
+| `env -u WAYLAND_DISPLAY zestbay` | Open X11 windows (through Xwayland) in a Wayland session |

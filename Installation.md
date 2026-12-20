@@ -61,18 +61,104 @@ chmod +x zestbay-<version>-x86_64.AppImage
 ```
 
 It runs on distros with glibc 2.39 or newer (Ubuntu 24.04, Debian 13, current
-Fedora and Arch Linux, and later). It brings its own Qt, lilv and the
-Zestins, and uses your system's PipeWire, X11 and OpenGL libraries, and GTK3
-when a plugin UI needs it, so plugin UIs load against the same GTK as the
-plugins themselves. On a minimal
-system without `libOpenGL.so.0`, install `libopengl0` (Debian/Ubuntu) or
-`libglvnd-opengl` (Fedora). Plugins are found in the usual folders (see
+Fedora and Arch Linux, and later). It brings its own lilv and the Zestins,
+and uses your system's PipeWire, Wayland, X11, Vulkan and OpenGL libraries,
+and GTK3 when a plugin UI needs it, so plugin UIs load against the same GTK
+as the plugins themselves. On a minimal system without them, install
+`libvulkan1 libegl1 libxkbcommon0` (Debian/Ubuntu) or
+`vulkan-loader mesa-libEGL libxkbcommon` (Fedora). Plugins are found in the usual folders (see
 [Plugin folders](Installing-Plugins#where-to-put-plugins)). Each release
 also has a `.zsync` file, so AppImage update tools can fetch only what
 changed.
 
 `pkg/appimage/build-appimage.sh` (`just appimage`) builds it in an Ubuntu
 24.04 container.
+
+## Nix
+
+### Nix Flake
+
+Requires [Nix](https://nixos.org/download/) with flakes [enabled](https://wiki.nixos.org/wiki/Flakes#Setup). This will pull from and compile the main branch:
+
+```bash
+# run directly
+nix run 'github:lemonxah/zestbay?dir=pkg/nix'
+
+# install default package
+nix profile add 'github:lemonxah/zestbay?dir=pkg/nix'
+```
+
+### Home Manager With Flakes
+
+This is for the [standalone setup](https://nix-community.github.io/home-manager/nix-flakes/standalone.html)
+(the method to use home manager with flakes on distros other than NixOS and the
+method for NixOS users to configure home manager separately from their NixOS
+system configuration). The following is an example with the ZestBay flake added
+as an input and the packages installed:
+
+```nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    home-manager.url = "github:nix-community/home-manager";
+    zestbay.url = "github:lemonxah/zestbay?dir=pkg/nix";
+  };
+
+  outputs = inputs@{ nixpkgs, home-manager, zestbay, ... }: {
+    homeConfigurations.jdoe = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      extraSpecialArgs = { inherit inputs; };
+      modules = [ ./home.nix ];
+    };
+  };
+}
+```
+
+```nix
+# home.nix
+{ inputs, pkgs, ... }: {
+  home.packages = [
+    inputs.zestbay.packages.x86_64-linux.default
+    inputs.zestbay.packages.x86_64-linux.zestins
+  ];
+}
+```
+
+### NixOS with Flakes
+
+```nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    zestbay.url = "github:lemonxah/zestbay?dir=pkg/nix";
+  };
+
+  outputs = inputs@{ nixpkgs, zestbay, ... }: {
+    nixosConfigurations = {
+      hostname = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [ ./configuration.nix ];
+      };
+    };
+  };
+}
+```
+
+```nix
+# configuration.nix
+{ config, pkgs, inputs, ... }: {
+  # ...
+  environment.systemPackages = with pkgs; [
+    # ...
+    inputs.zestbay.packages.x86_64-linux.default
+    inputs.zestbay.packages.x86_64-linux.zestins
+  ];
+  # ...
+}
+```
 
 ## Other distributions
 

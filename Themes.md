@@ -13,11 +13,7 @@ Every palette has a dark and a light version. **Theme** picks which one you see.
 
 ### How System decides
 
-With **Theme** set to **System**, ZestBay asks, in this order:
-
-1. The desktop's colour scheme setting, through the XDG desktop portal (`org.freedesktop.appearance` `color-scheme`). "Prefer dark" gives dark, "Prefer light" gives light.
-2. If the portal has no preference, Qt's own idea of the colour scheme.
-3. If that is unknown too, the brightness of your Qt window colour: a dark window colour gives dark.
+With **Theme** set to **System**, ZestBay asks for the desktop's colour scheme through the XDG desktop portal (`org.freedesktop.appearance` `color-scheme`). "Prefer light" gives light. "Prefer dark", no preference, or no portal at all gives dark.
 
 ZestBay follows changes to the portal setting while it runs, so switching your desktop between light and dark switches ZestBay too.
 

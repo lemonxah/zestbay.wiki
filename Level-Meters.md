@@ -28,7 +28,7 @@ Each bar shows the peak level of one channel, from −60 dBFS (empty) to 0 dBFS 
 
 1. Right-click empty canvas › **Add meter**.
 2. Pick the number of channels: **1 channel (mono)**, **2 channels (stereo)**, **3 channels**, **4 channels**, **5 channels**, **6 channels** or **8 channels (7.1)**.
-3. The meter appears where you clicked, named "Meter (2 ch)" (or "Meter (2 ch) #2" and so on when there are more). If there is no room there, it follows the pointer until you click to put it down.
+3. The meter appears where you clicked, or in the nearest free place, named "Meter (2 ch)" (or "Meter (2 ch) #2" and so on when there are more).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lemonxah/zestbay/main/docs/screenshots/meter-menu-crop.png" alt="The canvas menu with the Add meter submenu open" width="300">

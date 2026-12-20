@@ -20,7 +20,7 @@ Every plugin runs in its own process, reports its latency for [latency compensat
 
 1. Open the **Add plugin** window in one of two ways:
    - Click **Add plugin** in the toolbar. The plugin lands in the middle of the view.
-   - Right-click an empty part of the canvas and pick **Add plugin…**. The plugin lands where you right-clicked.
+   - Right-click an empty part of the canvas and pick **Add plugin…**. The plugin lands where you right-clicked, or in the nearest free place, and keeps a ring around it until you move or use it.
 2. Start typing. The search box has focus as soon as the window opens.
 3. Pick the plugin: double-click it, click its **Add** button, or highlight it and press **Enter**.
 
