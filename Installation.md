@@ -160,6 +160,15 @@ as an input and the packages installed:
 }
 ```
 
+### Finding the Zestins
+
+ZestBay doesn't search the Nix folders by itself. To load the Zestins, or other
+LV2 plugins installed with Nix, add their folder under **Preferences › Plugin
+folders** (see [Your own folders](Installing-Plugins#your-own-folders)):
+
+- **NixOS**: `/run/current-system/sw/lib/lv2`
+- **Home Manager** or `nix profile`: `~/.nix-profile/lib/lv2`
+
 ## Other distributions
 
 - **Arch Linux**: ZestBay is in the official Arch Linux `extra` repository:
